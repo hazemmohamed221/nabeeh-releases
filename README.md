@@ -38,6 +38,7 @@ No forms, no date pickers. Write one line and press Enter:
 | `Meeting 3pm 10m before` | A meeting at 15:00, and a heads-up at 14:50 |
 | `Gym every monday 7pm #health` | Every Monday at 19:00, tagged *health* |
 | `Tax return from 1/12 due 15/12` | Out of sight until 1 December, due on the 15th |
+| `Payroll every 2 weeks friday` | Every other Friday |
 | `كلم ماما بكره الساعة 6 م` | Tomorrow at 18:00, in Egyptian Arabic |
 | `قوم اتحرك بعد نص ساعة` | Thirty minutes from now |
 
@@ -47,10 +48,14 @@ Before you press Enter, Nabeeh shows how it read your sentence, so nothing is gu
 
 - **⏰ Reminders that actually reach you.** Native Windows notifications, with Snooze and *Mark done* right on the notification. Reminders fire exactly once, even after a restart.
 - **✅ A real task manager.** Today, Upcoming, a week board you can drag tasks around on, lists with an Inbox, `#tags`, checklists inside tasks, and saved searches.
+- **📈 See what you got done.** The Progress page shows the last 7 days against the week before, your streak, a day-by-day chart and the tags you finish most.
+- **☀️ A morning summary.** One notification a day, at the time you pick: what's on today, what's overdue, the next reminder. Nothing on days with nothing on.
+- **🔁 Repeats the way you mean them.** Every day, weekdays, every Monday, monthly, and intervals: *every 3 days*, *every other week*, *every 2 months*.
 - **⚡ Add from anywhere.** Press **Ctrl+Alt+N** in any app, type, press Enter. Nabeeh can stay hidden in the tray.
 - **🌍 Fully Arabic, or fully English.** One click switches the whole app, right to left, without restarting. It speaks Egyptian Arabic and Modern Standard Arabic, and Arabic-Indic digits.
 - **↩️ Undo instead of "Are you sure?".** Delete, complete or move anything, even many tasks at once, and one click brings it back.
 - **🎨 Made for Windows 11.** Dark and light themes, keyboard-first, and a sidebar that stays out of your way.
+- **⚙️ Settings, and your data in a file.** Theme, language, first day of the week, the morning summary and updates in one window. Export everything to a JSON file and import it on another PC.
 - **🔄 Updates itself.** Once a day it checks for a new version. Click **Update** and it installs in the background, then reopens.
 
 <table>
@@ -70,6 +75,14 @@ Before you press Enter, Nabeeh shows how it read your sentence, so nothing is gu
     <td align="center"><b>Smart lists: saved searches like <code>#client !high</code></b></td>
     <td align="center"><b>Light theme</b></td>
   </tr>
+  <tr>
+    <td><img src="assets/dark-progress.png" alt="The Progress page"></td>
+    <td><img src="assets/dark-settings.png" alt="Settings"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Progress: what you got done this week</b></td>
+    <td align="center"><b>Settings, export and import</b></td>
+  </tr>
 </table>
 
 <p align="center">
@@ -86,7 +99,7 @@ Before you press Enter, Nabeeh shows how it read your sentence, so nothing is gu
 > **"Windows protected your PC"?** The installer isn't code-signed yet, so Windows SmartScreen may warn the first time. Click **More info → Run anyway**. Every file published here has a SHA-256 checksum in `SHA256SUMS.txt` next to it, so you can verify you got exactly what was released:
 >
 > ```powershell
-> Get-FileHash .\Nabeeh-Setup-0.10.0.exe -Algorithm SHA256
+> Get-FileHash .\Nabeeh-Setup-0.11.0.exe -Algorithm SHA256
 > ```
 
 **Requirements:** Windows 10 or 11 (64-bit). About 100 MB of disk space.
@@ -101,7 +114,7 @@ Before you press Enter, Nabeeh shows how it read your sentence, so nothing is gu
 
 Installed copies check this page once a day. When a new version is out you'll see *"Nabeeh x.y.z is available"* with an **Update** button. Nothing installs until you click it. The download must match its published SHA-256 checksum before it runs; then the installer replaces Nabeeh quietly and reopens it.
 
-To turn checking off, add `"check_updates": false` to `%LOCALAPPDATA%\Nabeeh\config.json`.
+To turn checking off, open **Settings** (the ⚙ in the sidebar, or Ctrl+,) and untick **Check for updates every day**.
 
 ## Uninstall
 
@@ -124,7 +137,7 @@ Completely. Everything, including the reminders, works without internet. The con
 <details>
 <summary><b>Can I use it on two PCs?</b></summary>
 
-Not synced yet: each PC keeps its own tasks. You can copy a backup file from one PC to the other and restore it from the tray menu.
+Not synced yet: each PC keeps its own tasks. To move them, use **Settings → Export** on one PC and **Import** on the other. Import adds to what's there and takes a backup first.
 </details>
 
 <details>
@@ -152,6 +165,7 @@ Open an <a href="https://github.com/hazemmohamed221/nabeeh-releases/issues">issu
 | `كلم ماما بكره الساعة 6 م` | مهمة بكره وتذكير الساعة 6 المسا |
 | `اجتماع بكره الساعة 9 قبلها بربع ساعة` | ينبّهك 8:45 عن اجتماع 9 |
 | `الجيم كل اتنين 7 م #صحة` | كل يوم اتنين الساعة 7 المسا، بوسم «صحة» |
+| `سقي الزرع كل يومين` | كل يومين، و`كل أسبوعين` و`كل 3 شهور` كمان |
 | `جهّز الإقرار من 1/12 لحد 15/12 !مهم` | مستخبية لحد 1 ديسمبر، آخر ميعاد 15، أولوية عالية |
 | `قوم اتحرك بعد نص ساعة` | بعد نص ساعة من دلوقتي |
 
@@ -161,9 +175,12 @@ Open an <a href="https://github.com/hazemmohamed221/nabeeh-releases/issues">issu
 
 - **تذكيرات بتوصلك فعلاً:** إشعارات ويندوز، فيها «تأجيل» و«تمت» من الإشعار نفسه، وكل تذكير بيرن مرة واحدة بس حتى بعد ما تعيد تشغيل الجهاز.
 - **منظّم مهام بجد:** اليوم، والقادم، وعرض للأسبوع تسحب فيه المهام بين الأيام، وقوايم و«الوارد»، و`#وسوم`، وخطوات جوه المهمة، وقوايم ذكية.
+- **إنجازك:** صفحة بتوريك خلّصت كام في آخر 7 أيام مقارنةً بالأسبوع اللي قبله، وكام يوم ورا بعض أنجزت فيهم حاجة، ورسم يوم بيوم، وأكتر الوسوم اللي بتخلّصها.
+- **ملخص الصبح:** إشعار واحد في اليوم في الميعاد اللي تختاره: عندك إيه النهارده، وإيه المتأخر، وأول تذكير. وفي اليوم الفاضي مبيبعتش حاجة.
 - **إضافة من أي مكان:** دوس **Ctrl+Alt+N** وانت في أي برنامج، اكتب، وEnter.
 - **عربي بالكامل:** دوسة واحدة على **ع** والبرنامج كله يقلب عربي من اليمين للشمال في نفس اللحظة. ولو ويندوز عندك بالعربي، بيبدأ عربي لوحده.
 - **تراجع بدل «متأكد؟»:** امسح أو خلّص أو انقل أي حاجة، حتى كذا مهمة مرة واحدة، ودوسة واحدة ترجّع كل حاجة.
+- **الإعدادات وبياناتك في ملف:** المظهر واللغة وأول يوم في الأسبوع وملخص الصبح والتحديثات في نافذة واحدة، و**تصدير** كل حاجة لملف JSON و**استيراده** على جهاز تاني.
 - **بيحدّث نفسه:** مرة في اليوم بيشوف فيه نسخة جديدة ولا لأ. تدوس «تحديث»، وهو يتثبّت في الهدوء ويفتح تاني.
 
 <table>
@@ -174,6 +191,14 @@ Open an <a href="https://github.com/hazemmohamed221/nabeeh-releases/issues">issu
   <tr>
     <td align="center"><b>الأسبوع بيبدأ بالسبت، واسحب المهمة ليوم تاني</b></td>
     <td align="center"><b>«من 1/12»: مستخبية لحد ميعادها</b></td>
+  </tr>
+  <tr>
+    <td><img src="assets/ar-light-progress.png" alt="إنجازك"></td>
+    <td><img src="assets/ar-light-settings.png" alt="الإعدادات"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>إنجازك: خلّصت إيه الأسبوع ده</b></td>
+    <td align="center"><b>الإعدادات، والتصدير والاستيراد</b></td>
   </tr>
 </table>
 
@@ -193,7 +218,7 @@ Open an <a href="https://github.com/hazemmohamed221/nabeeh-releases/issues">issu
 ### بياناتك ملكك
 
 - **من غير حساب ولا تسجيل دخول ولا cloud.** المهام والتذكيرات في ملف صغير على جهازك في `%LOCALAPPDATA%\Nabeeh`.
-- **من غير تتبّع.** نبيه مش بيبعت أي حاجة عنك. الحاجة الوحيدة اللي بيسألها للإنترنت هي «إيه آخر نسخة؟» مرة في اليوم، وتقدر تقفلها.
+- **من غير تتبّع.** نبيه مش بيبعت أي حاجة عنك. الحاجة الوحيدة اللي بيسألها للإنترنت هي «إيه آخر نسخة؟» مرة في اليوم، وتقدر تقفلها من الإعدادات.
 - **نسخة احتياطية كل يوم** (آخر 7 أيام) ونسخة قبل كل تحديث، وتقدر ترجّع أي واحدة من قايمة الـ tray.
 
 ### إلغاء التثبيت
